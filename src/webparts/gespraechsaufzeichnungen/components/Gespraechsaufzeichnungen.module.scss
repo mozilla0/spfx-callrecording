@@ -1,0 +1,226 @@
+// Dunkles Farbschema, passend zur Weboberfläche des SBC
+.app {
+  --bg: #14181d;
+  --card: #20262f;
+  --line: #2c3540;
+  --line2: #3a4552;
+  --text: #ffffff;
+  --soft: #d5dde5;
+  --sub: #a8b4c0;
+  --gold: #f2c14e;
+  --gold2: #ffd36e;
+  --good: #9bb7d4;
+  --bad: #f08a6c;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem 1rem;
+  min-height: 300px;
+  box-sizing: border-box;
+
+  * { box-sizing: border-box; }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.eyebrow {
+  color: var(--good);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: .2rem 0 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+
+  label {
+    display: grid;
+    gap: .3rem;
+    color: var(--sub);
+    font-size: .8rem;
+    font-weight: 600;
+  }
+
+  select, input {
+    min-height: 44px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line2);
+    border-radius: 10px;
+    padding: 0 .8rem;
+    font: inherit;
+    font-size: .9rem;
+
+    &:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  }
+}
+
+.grow {
+  flex: 1 1 220px;
+}
+
+.count {
+  color: var(--sub);
+  font-size: .9rem;
+  padding-bottom: .7rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+
+  th, td {
+    text-align: left;
+    padding: .65rem .9rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  th {
+    color: var(--sub);
+    font-size: .78rem;
+    font-weight: 600;
+  }
+
+  td { color: var(--soft); }
+
+  tbody tr:hover td { background: rgba(155, 183, 212, .05); }
+}
+
+.open td { background: rgba(155, 183, 212, .06); }
+
+.num {
+  font-variant-numeric: tabular-nums;
+
+  svg { vertical-align: -3px; margin-right: .45rem; }
+}
+
+.swiss {
+  rect { fill: #d52b1e; }
+  path { fill: #ffffff; }
+}
+
+.globe {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 1.2;
+}
+
+.pillIn, .pillOut {
+  display: inline-block;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .76rem;
+  font-weight: 600;
+  border: 1px solid;
+}
+
+.pillIn { color: var(--good); border-color: rgba(155, 183, 212, .45); }
+.pillOut { color: var(--gold); border-color: rgba(242, 193, 78, .45); }
+
+.actions {
+  display: flex;
+  gap: .5rem;
+  justify-content: flex-end;
+}
+
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  &:disabled { opacity: .5; cursor: default; }
+}
+
+.primary {
+  background: var(--gold);
+  color: #14181d;
+  border: 0;
+
+  &:hover { background: var(--gold2); }
+}
+
+.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line2);
+
+  &:hover { border-color: var(--gold); color: var(--text); }
+}
+
+.playerRow td {
+  background: var(--bg);
+  white-space: normal;
+}
+
+.audio {
+  width: 100%;
+  max-width: 520px;
+  vertical-align: middle;
+  margin-right: 1rem;
+}
+
+.hint {
+  color: var(--sub);
+  font-size: .8rem;
+}
+
+.error {
+  background: rgba(240, 138, 108, .1);
+  border: 1px solid rgba(240, 138, 108, .5);
+  color: var(--bad);
+  border-radius: 10px;
+  padding: .8rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.empty {
+  color: var(--sub);
+}
+
+.foot {
+  color: var(--sub);
+  font-size: .75rem;
+  margin-top: 1rem;
+  text-align: right;
+}

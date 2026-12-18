@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "spfx-callrecording",
+    "environment": "spo",
+    "packageManager": "npm",
+    "skipFeatureDeployment": true,
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "Gespraechsaufzeichnungen",
+    "componentDescription": "Gesprächsaufzeichnungen anhören",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.23.5",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "spfx-callrecording",
+    "libraryId": "a27ace6e-60fa-4fce-9ce2-a4df7f0c54a7",
+    "solutionShortDescription": "spfx-callrecording description"
+  }
+}

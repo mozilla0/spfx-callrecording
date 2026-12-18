@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "Gesprächsaufzeichnungen",
+    "id": "a27ace6e-60fa-4fce-9ce2-a4df7f0c54a7",
+    "version": "0.1.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "mozilla0",
+      "websiteUrl": "https://github.com/mozilla0/spfx-callrecording",
+      "privacyUrl": "https://github.com/mozilla0/spfx-callrecording",
+      "termsOfUseUrl": "https://github.com/mozilla0/spfx-callrecording",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Gesprächsaufzeichnungen des Teams-SBC anhören"
+      },
+      "longDescription": {
+        "default": "Zeigt die Gesprächsaufzeichnungen aus der SharePoint-Bibliothek «Aufzeichnungen» an. Jeder Teams-Benutzer sieht seine eigenen Aufnahmen, Besitzer der Site sehen alle. Als Web Part und als persönliche App in Teams nutzbar."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Gesprächsaufzeichnungen",
+        "description": "Web Part und Teams-App «Gesprächsaufzeichnungen»",
+        "id": "b404dbed-c54f-4216-9f33-5257e6544838",
+        "version": "0.1.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/spfx-callrecording.sppkg"
+  }
+}

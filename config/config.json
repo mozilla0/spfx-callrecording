@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "gespraechsaufzeichnungen-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/gespraechsaufzeichnungen/GespraechsaufzeichnungenWebPart.js",
+          "manifest": "./src/webparts/gespraechsaufzeichnungen/GespraechsaufzeichnungenWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "GespraechsaufzeichnungenWebPartStrings": "lib/webparts/gespraechsaufzeichnungen/loc/{locale}.js"
+  }
+}

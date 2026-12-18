@@ -1,0 +1,11 @@
+# Changelog
+
+Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
+
+## [0.1.0] – 2026-12-18
+
+### Neu
+
+- Web Part und Teams-App «Gesprächsaufzeichnungen»: Liste der eigenen Aufnahmen (Besitzer der Site: alle), Anhören, Herunterladen, Filter nach Zeitraum und Richtung, Suche, Inland/Ausland-Symbol
+- Dunkles Farbschema passend zur Weboberfläche des SBC
+- Site und Bibliothek in den Eigenschaften des Web Parts einstellbar (Standard `/sites/app-callrecording`, «Aufzeichnungen»)
