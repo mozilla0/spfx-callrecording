@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.1.1] – 2026-12-18
+
+### Behoben
+
+- App-Katalog lehnte das Paket ab («The 'Name' attribute is invalid»): der interne Paketname enthält keine Umlaute und Leerzeichen mehr; angezeigt wird weiterhin «Gesprächsaufzeichnungen»
+
 ## [0.1.0] – 2026-12-18
 
 ### Neu
