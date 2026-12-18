@@ -8,6 +8,7 @@ import * as strings from 'GespraechsaufzeichnungenWebPartStrings';
 import Gespraechsaufzeichnungen from './components/Gespraechsaufzeichnungen';
 import { IGespraechsaufzeichnungenProps } from './components/IGespraechsaufzeichnungenProps';
 import { RecordingService } from './services/RecordingService';
+import { setLanguage } from './i18n';
 
 export interface IGespraechsaufzeichnungenWebPartProps {
   /** Serverrelativer Pfad der Site mit den Aufnahmen */
@@ -21,6 +22,22 @@ export const DEFAULT_LIBRARY: string = 'Aufzeichnungen';
 
 export default class GespraechsaufzeichnungenWebPart extends BaseClientSideWebPart<IGespraechsaufzeichnungenWebPartProps> {
   private _root: Root | undefined;
+
+  /** Sprache des Benutzers: in Teams aus dem Teams-Kontext, sonst aus SharePoint */
+  protected async onInit(): Promise<void> {
+    await super.onInit();
+    let tag = this.context.pageContext.cultureInfo.currentUICultureName;
+    try {
+      const teams = this.context.sdks.microsoftTeams;
+      if (teams) {
+        const ctx = await teams.teamsJs.app.getContext();
+        tag = ctx.app.locale || tag;
+      }
+    } catch {
+      // ohne Teams-Kontext gilt die Sprache von SharePoint
+    }
+    setLanguage(tag || navigator.language);
+  }
 
   public render(): void {
     const origin = new URL(this.context.pageContext.site.absoluteUrl).origin;

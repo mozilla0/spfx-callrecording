@@ -1,4 +1,5 @@
 import { SPHttpClient, type SPHttpClientResponse } from '@microsoft/sp-http';
+import { t } from '../i18n';
 
 /** Eine Aufnahme aus der Bibliothek (Spalten setzt der SBC beim Hochladen) */
 export interface IRecording {
@@ -65,10 +66,10 @@ export class RecordingService {
         headers: { Accept: 'application/json;odata=nometadata' }
       });
       if (res.status === 404) {
-        throw new Error(`Bibliothek «${this.library}» auf ${this.siteUrl} nicht gefunden oder kein Zugriff.`);
+        throw new Error(t('libraryMissing', this.library, this.siteUrl));
       }
       if (!res.ok) {
-        throw new Error(`SharePoint antwortet mit ${res.status} ${res.statusText}`);
+        throw new Error(t('sharepointError', res.status, res.statusText));
       }
       const data: { value: IListItem[]; 'odata.nextLink'?: string } = await res.json();
       out.push(...data.value.map(toRecording));

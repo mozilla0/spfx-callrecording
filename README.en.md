@@ -8,8 +8,7 @@ Shows the call recordings of the [Teams SBC](https://github.com/mozilla0/freeswi
 - **All recordings:** Site owners see all recordings, including the "Teams-Benutzer" (Teams user) column.
 - Play directly in the list, download, filter by period and direction, search by number or name, icons for domestic (Swiss cross) and international (globe) calls.
 - Runs as a personal app and as a tab in Teams, and as a web part on SharePoint pages.
-
-The user interface is in German.
+- User interface in German, English, French and Italian (language from Teams or SharePoint).
 
 ![Mockup](docs/mockup.png)
 
@@ -36,7 +35,7 @@ Add-PnPApp -Path ./spfx-callrecording.sppkg -Scope Tenant -Publish -Overwrite
 
 Then select the app "Gespraechsaufzeichnungen" in the app catalog and choose **"Add to Teams"** or **"Sync to Teams"**. The package brings its own Teams manifest (`teams/manifest.json`, packed in `teams/TeamsSPFxApp.zip`): in Teams the app is called "Gesprächsaufzeichnungen" and can be pinned to the app bar as a personal app. Custom apps must be allowed in the Teams admin center.
 
-After changing `teams/manifest.json` or the icons, rebuild the ZIP: `cd teams && zip -j TeamsSPFxApp.zip manifest.json *_color.png *_outline.png`.
+After changing `teams/manifest.json` or the icons, rebuild the ZIP: `cd teams && zip -j TeamsSPFxApp.zip manifest.json en.json fr.json it.json *_color.png *_outline.png`.
 
 Different site or library: change "Site (serverrelativer Pfad)" (server-relative path) and "Bibliothek" (library) in the web part properties.
 

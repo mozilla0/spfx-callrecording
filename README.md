@@ -8,6 +8,7 @@ Zeigt die Gesprächsaufzeichnungen des [Teams-SBC](https://github.com/mozilla0/f
 - **Alle Aufzeichnungen:** Besitzer der Site sehen alle Aufnahmen inklusive Spalte «Teams-Benutzer».
 - Anhören direkt in der Liste, Herunterladen, Filter nach Zeitraum und Richtung, Suche nach Nummer oder Name, Symbol für Inland (Schweizerkreuz) und Ausland (Globus).
 - Läuft als persönliche App und als Tab in Teams sowie als Web Part auf SharePoint-Seiten.
+- Oberfläche in Deutsch, Englisch, Französisch und Italienisch (Sprache aus Teams bzw. SharePoint).
 
 ![Mockup](docs/mockup.png)
 
@@ -34,7 +35,7 @@ Add-PnPApp -Path ./spfx-callrecording.sppkg -Scope Tenant -Publish -Overwrite
 
 Danach im App-Katalog die App «Gespraechsaufzeichnungen» auswählen und **«Zu Teams hinzufügen»** bzw. **«Mit Teams synchronisieren»** wählen. Das Paket bringt ein eigenes Teams-Manifest mit (`teams/manifest.json`, gepackt in `teams/TeamsSPFxApp.zip`): In Teams heisst die App «Gesprächsaufzeichnungen» und lässt sich als persönliche App an die Seitenleiste anheften. Im Teams Admin Center muss das Zulassen benutzerdefinierter Apps eingeschaltet sein.
 
-Nach einer Änderung an `teams/manifest.json` oder den Symbolen das ZIP neu erstellen: `cd teams && zip -j TeamsSPFxApp.zip manifest.json *_color.png *_outline.png`.
+Nach einer Änderung an `teams/manifest.json` oder den Symbolen das ZIP neu erstellen: `cd teams && zip -j TeamsSPFxApp.zip manifest.json en.json fr.json it.json *_color.png *_outline.png`.
 
 Andere Site oder Bibliothek: in den Eigenschaften des Web Parts «Site (serverrelativer Pfad)» und «Bibliothek» anpassen.
 

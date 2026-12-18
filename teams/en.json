@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.Localization.schema.json",
+  "name.short": "Call recordings",
+  "name.full": "Call recordings",
+  "description.short": "Listen to and download your own call recordings",
+  "description.full": "Shows the call recordings of the Teams SBC from SharePoint. Every user sees their own recordings, managers see all of them. Listen, download, filter and search.",
+  "staticTabs[0].name": "Recordings"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.Localization.schema.json",
+  "name.short": "Enregistrements d’appels",
+  "name.full": "Enregistrements d’appels",
+  "description.short": "Écouter et télécharger ses propres enregistrements d’appels",
+  "description.full": "Affiche les enregistrements d’appels du SBC Teams depuis SharePoint. Chaque utilisateur voit ses propres enregistrements, les responsables les voient tous. Écouter, télécharger, filtrer et rechercher.",
+  "staticTabs[0].name": "Enregistrements"
+}

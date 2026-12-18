@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
   "manifestVersion": "1.25",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "id": "a27ace6e-60fa-4fce-9ce2-a4df7f0c54a7",
   "developer": {
     "name": "mozilla0",
@@ -49,5 +49,22 @@
     "resource": "https://{teamSiteDomain}",
     "id": "00000003-0000-0ff1-ce00-000000000000"
   },
-  "supportsChannelFeatures": "tier1"
+  "supportsChannelFeatures": "tier1",
+  "localizationInfo": {
+    "defaultLanguageTag": "de",
+    "additionalLanguages": [
+      {
+        "languageTag": "en",
+        "file": "en.json"
+      },
+      {
+        "languageTag": "fr",
+        "file": "fr.json"
+      },
+      {
+        "languageTag": "it",
+        "file": "it.json"
+      }
+    ]
+  }
 }

@@ -2,6 +2,7 @@ import * as React from 'react';
 import styles from './Gespraechsaufzeichnungen.module.scss';
 import type { IGespraechsaufzeichnungenProps } from './IGespraechsaufzeichnungenProps';
 import type { IRecording } from '../services/RecordingService';
+import { locale, t } from '../i18n';
 
 type Period = '7' | '30' | '90' | 'all';
 type Direction = '' | 'in' | 'out';
@@ -28,13 +29,13 @@ function isForeign(number: string): boolean {
 const RegionIcon: React.FC<{ number: string }> = ({ number }) => {
   if (!/\d/.test(number)) return null;
   return isForeign(number) ? (
-    <svg className={styles.globe} viewBox="0 0 16 16" width="15" height="15" aria-label="Ausland" role="img">
+    <svg className={styles.globe} viewBox="0 0 16 16" width="15" height="15" aria-label={t('abroad')} role="img">
       <circle cx="8" cy="8" r="6.5" />
       <ellipse cx="8" cy="8" rx="2.8" ry="6.5" />
       <path d="M1.5 8h13M2.6 4.6h10.8M2.6 11.4h10.8" />
     </svg>
   ) : (
-    <svg className={styles.swiss} viewBox="0 0 16 16" width="15" height="15" aria-label="Inland" role="img">
+    <svg className={styles.swiss} viewBox="0 0 16 16" width="15" height="15" aria-label={t('domestic')} role="img">
       <rect width="16" height="16" rx="3" />
       <path d="M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z" />
     </svg>
@@ -89,43 +90,43 @@ const Gespraechsaufzeichnungen: React.FC<IGespraechsaufzeichnungenProps> = (prop
     <section className={styles.app}>
       <header className={styles.head}>
         <div>
-          <div className={styles.eyebrow}>{manager ? 'Alle Aufzeichnungen' : 'Meine Aufzeichnungen'}</div>
-          <h2 className={styles.title}>Gesprächsaufzeichnungen</h2>
+          <div className={styles.eyebrow}>{manager ? t('all') : t('mine')}</div>
+          <h2 className={styles.title}>{t('title')}</h2>
         </div>
         <button type="button" className={styles.secondary} onClick={() => { load().catch(() => undefined); }} disabled={loading}>
-          Aktualisieren
+          {t('refresh')}
         </button>
       </header>
 
       <div className={styles.toolbar}>
         <label>
-          Zeitraum
+          {t('period')}
           <select value={period} onChange={(e) => setPeriod(e.target.value as Period)}>
-            <option value="7">Letzte 7 Tage</option>
-            <option value="30">Letzte 30 Tage</option>
-            <option value="90">Letzte 90 Tage</option>
-            <option value="all">Alle</option>
+            <option value="7">{t('last7')}</option>
+            <option value="30">{t('last30')}</option>
+            <option value="90">{t('last90')}</option>
+            <option value="all">{t('allTime')}</option>
           </select>
         </label>
         <label>
-          Richtung
+          {t('direction')}
           <select value={direction} onChange={(e) => setDirection(e.target.value as Direction)}>
-            <option value="">Alle</option>
-            <option value="in">Eingehend</option>
-            <option value="out">Ausgehend</option>
+            <option value="">{t('allDirections')}</option>
+            <option value="in">{t('incoming')}</option>
+            <option value="out">{t('outgoing')}</option>
           </select>
         </label>
         <label className={styles.grow}>
-          Suche
-          <input type="search" value={query} placeholder="Nummer oder Name" onChange={(e) => setQuery(e.target.value)} />
+          {t('search')}
+          <input type="search" value={query} placeholder={t('searchPlaceholder')} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        <span className={styles.count}>{loading ? 'Lädt …' : `${shown.length.toLocaleString('de-CH')} Aufzeichnungen`}</span>
+        <span className={styles.count}>{loading ? t('loading') : t('count', shown.length.toLocaleString(locale()))}</span>
       </div>
 
       {error && <div className={styles.error} role="alert">{error}</div>}
 
       {!loading && !error && shown.length === 0 && (
-        <p className={styles.empty}>Keine Aufzeichnungen im gewählten Zeitraum.</p>
+        <p className={styles.empty}>{t('empty')}</p>
       )}
 
       {shown.length > 0 && (
@@ -133,12 +134,12 @@ const Gespraechsaufzeichnungen: React.FC<IGespraechsaufzeichnungenProps> = (prop
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>Datum</th>
-                <th>Richtung</th>
-                <th>Gegenseite</th>
-                {manager && <th>Teams-Benutzer</th>}
-                <th>Dauer</th>
-                <th aria-label="Aktionen" />
+                <th>{t('date')}</th>
+                <th>{t('direction')}</th>
+                <th>{t('counterpart')}</th>
+                {manager && <th>{t('teamsUser')}</th>}
+                <th>{t('duration')}</th>
+                <th aria-label={t('actions')} />
               </tr>
             </thead>
             <tbody>
@@ -150,20 +151,20 @@ const Gespraechsaufzeichnungen: React.FC<IGespraechsaufzeichnungenProps> = (prop
                     <tr className={open ? styles.open : undefined}>
                       <td>{r.start ? `${dateCH(r.start)} ${timeCH(r.start)}` : '–'}</td>
                       <td>
-                        <span className={c.incoming ? styles.pillIn : styles.pillOut}>{c.incoming ? 'Eingehend' : 'Ausgehend'}</span>
+                        <span className={c.incoming ? styles.pillIn : styles.pillOut}>{c.incoming ? t('incoming') : t('outgoing')}</span>
                       </td>
                       <td className={styles.num}>
                         <RegionIcon number={c.number} />
-                        {c.number || 'unterdrückt'}
+                        {c.number || t('hidden')}
                       </td>
                       {manager && <td>{r.teamsName || r.teamsUser || r.teamsNumber || '–'}</td>}
                       <td>{r.seconds ? duration(r.seconds) : '–'}</td>
                       <td className={styles.actions}>
                         <button type="button" className={styles.primary} onClick={() => setPlaying(open ? undefined : r.id)} aria-expanded={open}>
-                          {open ? 'Schliessen' : 'Anhören'}
+                          {open ? t('close') : t('listen')}
                         </button>
                         <a className={styles.secondary} href={`${fileUrl(r)}?download=1`} download={r.fileName}>
-                          Herunterladen
+                          {t('download')}
                         </a>
                       </td>
                     </tr>
@@ -171,7 +172,7 @@ const Gespraechsaufzeichnungen: React.FC<IGespraechsaufzeichnungenProps> = (prop
                       <tr className={styles.playerRow}>
                         <td colSpan={manager ? 6 : 5}>
                           <audio controls autoPlay src={fileUrl(r)} className={styles.audio} />
-                          <span className={styles.hint}>Stereo: links Anrufer, rechts Angerufener</span>
+                          <span className={styles.hint}>{t('stereo')}</span>
                         </td>
                       </tr>
                     )}
@@ -183,7 +184,7 @@ const Gespraechsaufzeichnungen: React.FC<IGespraechsaufzeichnungenProps> = (prop
         </div>
       )}
 
-      <footer className={styles.foot}>Version {version}</footer>
+      <footer className={styles.foot}>{t('version', version)}</footer>
     </section>
   );
 };

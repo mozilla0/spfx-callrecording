@@ -18,8 +18,19 @@
   "preconfiguredEntries": [{
     "groupId": "5c03119e-3074-46fd-976b-c60198311f70", // Advanced
     "group": { "default": "Advanced" },
-    "title": { "default": "Gesprächsaufzeichnungen", "de-DE": "Gesprächsaufzeichnungen" },
-    "description": { "default": "Eigene Gesprächsaufzeichnungen anhören und herunterladen" },
+    "title": {
+      "default": "Gesprächsaufzeichnungen",
+      "de-DE": "Gesprächsaufzeichnungen",
+      "en-US": "Call recordings",
+      "fr-FR": "Enregistrements d’appels",
+      "it-IT": "Registrazioni delle chiamate"
+    },
+    "description": {
+      "default": "Eigene Gesprächsaufzeichnungen anhören und herunterladen",
+      "en-US": "Listen to and download your own call recordings",
+      "fr-FR": "Écouter et télécharger ses propres enregistrements d’appels",
+      "it-IT": "Ascoltare e scaricare le proprie registrazioni delle chiamate"
+    },
     "officeFabricIconFontName": "Microphone",
     "properties": {
       "sitePath": "/sites/app-callrecording",

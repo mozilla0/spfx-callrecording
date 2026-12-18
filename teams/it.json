@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.Localization.schema.json",
+  "name.short": "Registrazioni delle chiamate",
+  "name.full": "Registrazioni delle chiamate",
+  "description.short": "Ascoltare e scaricare le proprie registrazioni delle chiamate",
+  "description.full": "Mostra le registrazioni delle chiamate del SBC Teams da SharePoint. Ogni utente vede le proprie registrazioni, i responsabili le vedono tutte. Ascoltare, scaricare, filtrare e cercare.",
+  "staticTabs[0].name": "Registrazioni"
+}
