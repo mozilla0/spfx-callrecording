@@ -30,7 +30,9 @@ Connect-PnPOnline -Url https://firma-admin.sharepoint.com -Interactive -ClientId
 Add-PnPApp -Path ./spfx-callrecording.sppkg -Scope Tenant -Publish -Overwrite
 ```
 
-Danach im App-Katalog die App auswählen und **«Mit Teams synchronisieren»** wählen. In Teams erscheint sie als persönliche App «Gesprächsaufzeichnungen» und lässt sich an die Seitenleiste anheften.
+Danach im App-Katalog die App «Gespraechsaufzeichnungen» auswählen und **«Zu Teams hinzufügen»** bzw. **«Mit Teams synchronisieren»** wählen. Das Paket bringt ein eigenes Teams-Manifest mit (`teams/manifest.json`, gepackt in `teams/TeamsSPFxApp.zip`): In Teams heisst die App «Gesprächsaufzeichnungen» und lässt sich als persönliche App an die Seitenleiste anheften. Im Teams Admin Center muss das Zulassen benutzerdefinierter Apps eingeschaltet sein.
+
+Nach einer Änderung an `teams/manifest.json` oder den Symbolen das ZIP neu erstellen: `cd teams && zip -j TeamsSPFxApp.zip manifest.json *_color.png *_outline.png`.
 
 Andere Site oder Bibliothek: in den Eigenschaften des Web Parts «Site (serverrelativer Pfad)» und «Bibliothek» anpassen.
 

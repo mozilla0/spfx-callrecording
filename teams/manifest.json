@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "0.2.0",
+  "id": "a27ace6e-60fa-4fce-9ce2-a4df7f0c54a7",
+  "packageName": "spfx-callrecording",
+  "developer": {
+    "name": "mozilla0",
+    "websiteUrl": "https://github.com/mozilla0/spfx-callrecording",
+    "privacyUrl": "https://github.com/mozilla0/spfx-callrecording",
+    "termsOfUseUrl": "https://github.com/mozilla0/spfx-callrecording"
+  },
+  "name": {
+    "short": "Gesprächsaufzeichnungen",
+    "full": "Gesprächsaufzeichnungen"
+  },
+  "description": {
+    "short": "Eigene Gesprächsaufzeichnungen anhören und herunterladen",
+    "full": "Zeigt die Gesprächsaufzeichnungen des Teams-SBC aus SharePoint an. Jeder Benutzer sieht seine eigenen Aufnahmen, Verantwortliche sehen alle. Anhören, Herunterladen, Filter und Suche."
+  },
+  "icons": {
+    "outline": "57203bdf-5f67-4496-869a-57e8c5de9d27_outline.png",
+    "color": "57203bdf-5f67-4496-869a-57e8c5de9d27_color.png"
+  },
+  "accentColor": "#14181D",
+  "staticTabs": [
+    {
+      "entityId": "57203bdf-5f67-4496-869a-57e8c5de9d27",
+      "name": "Aufzeichnungen",
+      "contentUrl": "https://{teamSiteDomain}/_layouts/15/TeamsLogon.aspx?SPFX=true&dest=/_layouts/15/teamshostedapp.aspx%3Fteams%26personal%26componentId=57203bdf-5f67-4496-869a-57e8c5de9d27%26forceLocale={locale}",
+      "websiteUrl": "https://products.office.com/sharepoint/collaboration",
+      "scopes": [
+        "personal"
+      ]
+    }
+  ],
+  "configurableTabs": [
+    {
+      "configurationUrl": "https://{teamSiteDomain}{teamSitePath}/_layouts/15/TeamsLogon.aspx?SPFX=true&dest={teamSitePath}/_layouts/15/teamshostedapp.aspx%3FopenPropertyPane=true%26teams%26componentId=57203bdf-5f67-4496-869a-57e8c5de9d27%26forceLocale={locale}",
+      "canUpdateConfiguration": true,
+      "scopes": [
+        "team"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity"
+  ],
+  "validDomains": [
+    "*.login.microsoftonline.com",
+    "*.sharepoint.com",
+    "resourceseeds.office.net",
+    "*.office.net",
+    "*.microsoft.com"
+  ],
+  "webApplicationInfo": {
+    "resource": "https://{teamSiteDomain}",
+    "id": "00000003-0000-0ff1-ce00-000000000000"
+  }
+}

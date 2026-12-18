@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.2.0] – 2026-12-18
+
+### Neu
+
+- Eigenes Teams-Manifest: In Teams heisst die App «Gesprächsaufzeichnungen» mit Beschreibung und Mikrofon-Symbol (persönliche App «Aufzeichnungen» und Tab für Teams)
+
+### Behoben
+
+- «Zu Teams hinzufügen» schlug fehl, weil der automatisch erzeugte Name länger als die in Teams erlaubten 30 Zeichen war. Der Paketname heisst jetzt «Gespraechsaufzeichnungen»
+
 ## [0.1.1] – 2026-12-18
 
 ### Behoben
