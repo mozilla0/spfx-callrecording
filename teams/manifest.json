@@ -1,9 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
   "manifestVersion": "1.17",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "id": "a27ace6e-60fa-4fce-9ce2-a4df7f0c54a7",
-  "packageName": "spfx-callrecording",
   "developer": {
     "name": "mozilla0",
     "websiteUrl": "https://github.com/mozilla0/spfx-callrecording",

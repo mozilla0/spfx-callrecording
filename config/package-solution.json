@@ -3,7 +3,7 @@
   "solution": {
     "name": "Gespraechsaufzeichnungen",
     "id": "a27ace6e-60fa-4fce-9ce2-a4df7f0c54a7",
-    "version": "0.2.0.0",
+    "version": "0.2.1.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "developer": {
@@ -29,7 +29,7 @@
         "title": "Gesprächsaufzeichnungen",
         "description": "Web Part und Teams-App «Gesprächsaufzeichnungen»",
         "id": "b404dbed-c54f-4216-9f33-5257e6544838",
-        "version": "0.2.0.0"
+        "version": "0.2.1.0"
       }
     ]
   },
