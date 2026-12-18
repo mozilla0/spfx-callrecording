@@ -1,5 +1,7 @@
 # Gesprächsaufzeichnungen (SPFx-Web-Part und Teams-App)
 
+**Deutsch** · [English](README.en.md)
+
 Zeigt die Gesprächsaufzeichnungen des [Teams-SBC](https://github.com/mozilla0/freeswitch-teams) aus einer SharePoint-Bibliothek an.
 
 - **Meine Aufzeichnungen:** Jeder Teams-Benutzer sieht nur seine eigenen Aufnahmen. Der SBC gibt dem beteiligten Benutzer beim Hochladen Leserecht auf die Datei; die App selbst braucht keine zusätzlichen Berechtigungen.
