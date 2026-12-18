@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.2.2] – 2026-12-18
+
+### Behoben
+
+- Teams-Manifest auf Version 1.25: unterstützt alle Kanaltypen (supportsChannelFeatures), keine Platzhalter-Domains mehr in validDomains – beides verlangt das Teams Admin Center beim Hochladen
+
 ## [0.2.1] – 2026-12-18
 
 ### Behoben
