@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Projekt. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [0.3.1] – 2026-12-21
+
+### Neu
+
+- Eigenes Symbol im SharePoint-App-Katalog (bisher Standardsymbol).
+
 ## [0.3.0] – 2026-12-18
 
 ### Neu
